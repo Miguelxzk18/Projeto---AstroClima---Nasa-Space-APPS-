@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstroClima - Análise de Risco Climático</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="nav.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Barra de navegação -->
+    <nav class="navbar">
+        <div class="navbar-left">
+            <span class="burger">&#9776;</span>
+            <span class="home-label">Análise</span>
+        </div>
+        <div class="logo">
+            <img src="astroclima.png" alt="AstroClima Logo" height="70">
+            <span class="logo-text">AstroClima</span>
+        </div>
+        <div class="navbar-right">
+            <a href="home.html" class="analysis-btn">Página Inicial</a>
+        </div>
+    </nav>
+
+    <!-- Drawer e overlay -->
+    <div class="drawer-overlay"></div>
+    <aside class="side-drawer">
+        <button class="drawer-close">&#10005;</button>
+        <a href="home.html" class="drawer-link">Página Inicial</a>
+        <a href="index.html" class="drawer-link">Criar Análise</a>
+    </aside>
+    <header>
+        
+        <p>O histórico do céu, a favor do seu futuro.</p>
+    </header>
+
+    <main class="container">
+        <section class="controls-card">
+            <h2>Crie sua Análise</h2>
+            <form id="climateForm">
+                <div class="form-group">
+                    <label for="eventName">Nome do Evento</label>
+                    <input type="text" id="eventName" placeholder="Ex: Casamento ao ar livre" required>
+                </div>
+                <div class="form-group">
+                    <label for="location">Endereço do Local</label>
+                    <input type="text" id="location" placeholder="Ex: Praia de Tambaú, João Pessoa" required>
+                </div>
+                <div class="form-group">
+                    <label for="date">Data do Evento</label>
+                    <input type="date" id="date" required>
+                </div>
+                
+                <hr>
+                <h3>Defina seus Fatores de Risco</h3>
+
+                <div class="form-group slider-group">
+                    <label for="tempMax">Temperatura Máxima Tolerável: <span id="tempValue">28°C</span></label>
+                    <input type="range" id="tempMax" min="-18" max="54" value="28" step="1">
+                </div>
+                
+                <div class="form-group choice-group">
+                    <label>Nível de Chuva Tolerável</label>
+                    <div class="choices" id="precipMax">
+                        <button type="button" class="choice-btn active" data-value="Chuva fraca">Fraca</button>
+                        <button type="button" class="choice-btn" data-value="Chuva media">Média</button>
+                        <button type="button" class="choice-btn" data-value="Chuva forte">Forte</button>
+                    </div>
+                </div>
+
+                <div class="form-group choice-group">
+                    <label>Intensidade de Vento Tolerável</label>
+                    <div class="choices" id="windMax">
+                        <button type="button" class="choice-btn active" data-value="Vento fraco">Fraco</button>
+                        <button type="button" class="choice-btn" data-value="Vento medio">Médio</button>
+                        <button type="button" class="choice-btn" data-value="Vento forte">Forte</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Analisar Risco</button>
+            </form>
+        </section>
+
+        <section id="dashboard" class="dashboard-card hidden">
+            <div id="loading" class="hidden">
+                <div class="loader"></div>
+                <p>Consultando décadas de dados... Por favor, aguarde.</p>
+            </div>
+
+            <div id="results" class="hidden">
+                <h2 id="resultTitle">Análise de Risco</h2>
+                <div class="score-container">
+                    <div class="score-label">Nível de Chance de Sucesso</div>
+                    <div id="riskScore" class="score-value">--</div>
+                </div>
+                <div class="analysis-text">
+                    <h3>Análise Resumida</h3>
+                    <p id="textAnalysis">Preencha o formulário e clique em analisar.</p>
+                </div>
+                <div class="chart-container">
+                    <h3>Probabilidade de Condições Adversas</h3>
+                    <canvas id="probabilityChart"></canvas>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
